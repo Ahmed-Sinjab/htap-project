@@ -1,0 +1,14 @@
+services:
+  tsdb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: tsdb
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_PASSWORD: password
+    volumes:
+      - tsdb_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  tsdb_data:
