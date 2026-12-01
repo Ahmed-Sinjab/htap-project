@@ -1,0 +1,4 @@
+seq,action,from,to,seconds
+10,switch,id,a1,2.136
+40,switch,a1,a20,2.274
+70,switch,a20,a40,2.276

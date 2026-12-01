@@ -78,3 +78,13 @@ New: first Scan A query after a rewrite took 35 ms (cold cache), then about 5 ms
 
 Action: run_config.sh changed to use one psql session per configuration.
 All reported results will be rerun with the fixed runner, in one session.
+
+## 2026-12-01: Segment-length sweep result
+
+Crossover at 300 queries per segment (static 31.4 s, adaptive 31.2 s). Inside the
+predicted 100 to 300 range, at its upper edge. Prediction written before running.
+Switching cost fixed at about 22 s across all lengths (9 switches, about 2.4 s each).
+Static total at 1000: 104.4 s; adaptive 48.7 s.
+The 280-query break-even in the prediction used the Scan A gain only. Adaptive
+gains on all three segments once switched, so the effective saving is higher
+and the crossover falls earlier.
