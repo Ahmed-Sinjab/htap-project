@@ -47,3 +47,16 @@ Prediction for a 1-round test (segments A, B, C, 30 queries each):
 - Switch to a1 at query 10 (inside segment A).
 - Switch to a20 at query 40 (inside segment B).
 - Switch to a40 at query 70 (inside segment C).
+
+## 2026-12-01: Final measurement session (all results for the report)
+
+Decision: all reported results come from one session, run back to back on the
+same machine state. Earlier runs (Day 2 baseline, Day 3 pilot, Day 4 pilot)
+are kept in results/pilot/ and cited only as evidence of machine drift.
+
+Evidence of drift: the same Scan A query gave a median of 70 ms, then 65 ms,
+then 37 ms in three sessions. Switch cost fell from about 3.1 s to 2.2 s.
+
+Session order: id control (5 repeats), a1 (5 repeats), static (3 rounds),
+adaptive (3 rounds), id control again (3 repeats). The two id controls bracket
+the session: if they agree, drift during the session was small.
