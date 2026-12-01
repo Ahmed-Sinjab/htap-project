@@ -98,3 +98,10 @@ Static total at 1000: 104.4 s; adaptive 48.7 s.
 The 280-query break-even in the prediction used the Scan A gain only. Adaptive
 gains on all three segments once switched, so the effective saving is higher
 and the crossover falls earlier.
+
+## 2026-12-01: Day 4 close-out
+
+Adaptive tool v2 (one psql session). One-round test switched at seq 10, 40, 70 as predicted.
+Switch cost about 2.4 s per switch (rewrite about 2.2 s, maintenance about 0.27 s).
+Final session: adaptive steady-state about 2.9 ms per scan, static about 11.7 ms.
+The earlier "[fill in]" entry from Day 4 is superseded by this one.
