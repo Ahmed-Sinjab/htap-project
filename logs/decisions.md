@@ -30,3 +30,20 @@ stop and revisit the design with the group.
 
 Expected, not yet tested: Scans B and C filter on a20 and a40, so segmentby = a1
 should not help them.
+
+## 2026-12-01: Day 4 adaptive tool design (written before running)
+
+Design (simplified from the paper's Algorithm 1):
+- Monitor: records the WHERE column of every query.
+- Decision: switch segmentby to a column only when the last 10 queries all filter on it.
+- Action: set the new segmentby, then rewrite every chunk (compress_chunk with recompress => true), timed. The setting alone affects only new data (Day 1).
+- After a switch, the window is cleared, so the next switch needs 10 new queries.
+- Initial grouping: id, the static DBA choice.
+
+Known costs: a lag of up to 10 queries before a switch, and no clustering over
+mixed workloads (the paper's k-means handles that case).
+
+Prediction for a 1-round test (segments A, B, C, 30 queries each):
+- Switch to a1 at query 10 (inside segment A).
+- Switch to a20 at query 40 (inside segment B).
+- Switch to a40 at query 70 (inside segment C).
