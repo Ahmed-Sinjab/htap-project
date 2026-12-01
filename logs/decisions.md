@@ -60,3 +60,21 @@ then 37 ms in three sessions. Switch cost fell from about 3.1 s to 2.2 s.
 Session order: id control (5 repeats), a1 (5 repeats), static (3 rounds),
 adaptive (3 rounds), id control again (3 repeats). The two id controls bracket
 the session: if they agree, drift during the session was small.
+
+## 2026-12-01: Connection overhead found; Day 3 Scan A numbers corrected
+
+Finding: the first query in each psql session costs about 25 ms extra (single-session
+test: 37.6 ms first, 11 to 13 ms after; five sessions: about 37 ms each).
+run_config.sh opens one session per pass, so Scan A (always first) includes this overhead.
+Scans B and C (later in the session) do not.
+
+Steady-state evidence: id grouping Scan A about 11.5 ms (v1 harness, seq 2 to 10);
+a1 grouping Scan A about 4.5 to 5.7 ms (a_check, five repeats, same result value 143244).
+
+Consequence: Day 3 Scan A figures (70, 37, 31 ms) include about 25 ms of overhead.
+The real a1 gain is about 60%, not 16%. GO decision unchanged.
+Adaptive v1 results (connection per query) are invalid for every segment.
+New: first Scan A query after a rewrite took 35 ms (cold cache), then about 5 ms.
+
+Action: run_config.sh changed to use one psql session per configuration.
+All reported results will be rerun with the fixed runner, in one session.
