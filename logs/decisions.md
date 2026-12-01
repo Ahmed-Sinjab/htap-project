@@ -105,3 +105,16 @@ Adaptive tool v2 (one psql session). One-round test switched at seq 10, 40, 70 a
 Switch cost about 2.4 s per switch (rewrite about 2.2 s, maintenance about 0.27 s).
 Final session: adaptive steady-state about 2.9 ms per scan, static about 11.7 ms.
 The earlier "[fill in]" entry from Day 4 is superseded by this one.
+
+## 2026-12-01: Medium-size comparison (prediction written before running)
+
+Data: 100 days, 1,440,000 rows, 100 chunks (10 times the small table).
+Static and adaptive, 3 rounds, 30 queries per segment.
+
+Two possible outcomes:
+- Linear scaling: switch cost and per-query saving both grow about 10 times,
+  so the crossover stays near 300 queries per segment.
+- H2 (superlinear rewrite cost): rewrite cost grows faster than query savings,
+  so the crossover moves to a higher number of queries per segment.
+
+Prediction: H2 holds. The crossover at medium size is above 300 queries per segment.
