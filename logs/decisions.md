@@ -118,3 +118,28 @@ Two possible outcomes:
   so the crossover moves to a higher number of queries per segment.
 
 Prediction: H2 holds. The crossover at medium size is above 300 queries per segment.
+
+## 2026-12-01: Medium-size finding (1.44M rows): the per-query advantage did not hold
+
+Observations (one run, 3 rounds each, 30 queries per segment):
+- Switch cost scaled linearly: about 2.5 s at 144k rows, about 24 s at 1.44M rows (rewrite about 21 s, maintenance about 2.7 s).
+- Adaptive steady-state per query: A 69.6 ms, B 69.6 ms, C 67.2 ms.
+- Static steady-state per query: A 56.3 ms, B 56.1 ms, C 56.5 ms (no switches).
+- Medium totals: static 15.5 s, adaptive 233.9 s (213.2 s of it switching).
+- Check: the table left by the adaptive run was 192 MB, all 100 chunks grouped by a40.
+  A fresh medium table grouped by a1 was also 192 MB, with steady-state Scan A about 70 ms.
+  So the adaptive run did not leave dead space or mixed groupings.
+
+Prediction (written before running): H2 holds, crossover moves above 300 queries per segment.
+Result: the prediction was wrong in an unexpected way. Switch cost scaled linearly as
+expected, but the per-query advantage of grouping by the filter attribute disappeared.
+
+What this does and does not show:
+- The crossover of 300 queries per segment holds only for 144,000 rows.
+- The medium per-query comparison is not yet like-for-like: no fresh medium `id` measurement
+  under the same protocol exists yet. The statement "the grouping gain disappears at this size"
+  is provisional.
+- Possible cause, not tested: at larger sizes, a query on compressed data decompresses more
+  batches, which cancels the skipping benefit.
+
+Next checks (not yet run): fresh medium `id` and `a1` under the full five-repeat protocol.
