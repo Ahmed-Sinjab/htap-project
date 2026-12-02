@@ -104,7 +104,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     s = Session(f"{OUT}/psql_errors.log")
 
-    s.run(read("sql/generate_data.sql"))
+    s.run(read(os.environ.get("DATA_SQL", "sql/generate_data.sql")))
     s.run(f"ALTER TABLE exp.wide SET (timescaledb.enable_columnstore = true, "
           f"timescaledb.segmentby = '{INITIAL}', timescaledb.orderby = 'time DESC');")
     s.run(read("sql/convert_all.sql"))

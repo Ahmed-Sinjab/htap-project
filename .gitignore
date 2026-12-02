@@ -1,2 +1,5 @@
 data/
 *.log
+results/*.tmp
+*.tmp
+__pycache__/
