@@ -26,7 +26,7 @@ echo "repeat,conversion_seconds" > "$CONV"
 for i in $(seq 1 "$N"); do
   echo "--- repeat $i of $N (segmentby=$SEG) ---"
 
-  docker exec -i tsdb psql -U postgres -q < sql/generate_data.sql > /dev/null
+  docker exec -i tsdb psql -U postgres -q < ${DATA_SQL:-sql/generate_data.sql} > /dev/null
 
   START="$(date +%s.%N)"
   docker exec -i tsdb psql -U postgres -q -c "ALTER TABLE exp.wide SET (timescaledb.enable_columnstore = true, timescaledb.segmentby = '$SEG', timescaledb.orderby = 'time DESC');" > /dev/null

@@ -22,7 +22,7 @@ from collections import Counter, deque
 MODE = sys.argv[1]
 ROUNDS = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 INITIAL = "id"
-WINDOW = 10
+WINDOW = int(os.environ.get("WINDOW", "10"))
 QUERIES_PER_SEGMENT = int(os.environ.get("QUERIES_PER_SEGMENT", "30"))
 MAINTAIN_AFTER_SWITCH = True
 OUT = f"results/day4_{MODE}"
