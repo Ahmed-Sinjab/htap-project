@@ -87,7 +87,7 @@ ax.set_ylabel("mean cost per switch (s)")
 ax.set_title("Switching cost scales with table size")
 ax.legend(fontsize=8)
 fig.tight_layout()
-fig.savefig(f"{FIG}/fig_switch_cost.png", dpi=150)
+# fig.savefig(f"{FIG}/fig_switch_cost.png", dpi=150)
 plt.close(fig)
 
 
@@ -129,4 +129,4 @@ fig.tight_layout()
 fig.savefig(f"{FIG}/fig_medium_sweep.png", dpi=150)
 plt.close(fig)
 
-print(f"Saved {FIG}/fig_grouping_by_size.png, fig_switch_cost.png, fig_medium_sweep.png")
+print(f"Saved {FIG}/fig_grouping_by_size.png, fig_medium_sweep.png")
