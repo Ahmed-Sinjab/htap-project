@@ -1,0 +1,5 @@
+window,switches,first_switch_lag,mean_switch_lag,queries_on_wrong_grouping,total_queries,switching_seconds
+5,3,5,5.0,15,300,7.99
+10,3,10,10.0,30,300,7.88
+20,3,20,20.0,60,300,7.69
+40,3,40,40.0,120,300,7.68
