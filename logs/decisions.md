@@ -143,3 +143,12 @@ What this does and does not show:
   batches, which cancels the skipping benefit.
 
 Next checks (not yet run): fresh medium `id` and `a1` under the full five-repeat protocol.
+
+## 2026-12-03: 14,400-row phase-length sweep (prediction written before running)
+
+Table: one chunk, 14,400 rows. Static and adaptive at phase lengths 30, 100, 300, 1000; 3 rounds.
+
+Per-query timings are near the harness noise floor (about 0.5 ms), so absolute totals are small.
+Prediction: adaptive is at or above static at every phase length. The per-query gain on
+Scan A (about 0.1 ms) is smaller than the loss on Scans B and C (about 0.4 ms each), and
+the switching cost on one chunk is small, so the gap is small in seconds rather than large.
