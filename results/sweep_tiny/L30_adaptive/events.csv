@@ -1,0 +1,10 @@
+seq,action,from,to,rewrite_seconds,maintain_seconds
+10,switch,id,a1,0.205,0.052
+40,switch,a1,a20,0.210,0.056
+70,switch,a20,a40,0.211,0.055
+100,switch,a40,a1,0.211,0.053
+130,switch,a1,a20,0.214,0.058
+160,switch,a20,a40,0.213,0.053
+190,switch,a40,a1,0.209,0.055
+220,switch,a1,a20,0.208,0.082
+250,switch,a20,a40,0.211,0.072
