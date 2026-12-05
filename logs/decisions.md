@@ -215,3 +215,22 @@ Status: valid. Cited in report section 6.1 and Figure 2 (figure to be regenerate
 
 
 
+
+## 2026-12-04: 1.44M bracketed grouping session and query plans
+
+Folder: results/medium_bracket_20261205 (the folder name says 05; the runs were on 4 December).
+Order: id (id_start), a1, id (id_end), 3 repeats each, back to back.
+
+| Run | Scan A | Scan B | Scan C |
+|---|---|---|---|
+| id_start | 56.70 | 57.33 | 57.17 |
+| a1 | 66.21 | 69.36 | 69.75 |
+| id_end | 55.74 | 56.08 | 55.80 |
+
+a1 against the mean of the id runs: 18%, 22% and 23% slower. This is now the main 1.44M
+grouping result. The earlier pair (22%, 26%, 29%) is a second observation.
+
+Query plans (one EXPLAIN ANALYZE run each, Scan A): a1 reads about 1.9 times as many buffers
+as id at both sizes but scans a typical chunk faster, so batch count alone does not explain
+the reversal. At 144k a1 ran serially (4.2 ms) and id used 4 workers (10.7 ms). At 1.44M both
+used 7 workers (a1 56.6 ms, id 48.7 ms). The effect of parallelism was not tested.

@@ -1,0 +1,72 @@
+                                                                                                          QUERY PLAN                                                                                                           
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=888.51..888.53 rows=1 width=8) (actual time=3.590..3.595 rows=1 loops=1)
+   Buffers: shared hit=6334
+   ->  Append  (cost=88.82..888.41 rows=10 width=32) (actual time=0.397..3.588 rows=10 loops=1)
+         Buffers: shared hit=6334
+         ->  Custom Scan (VectorAgg)  (cost=88.82..88.83 rows=1 width=32) (actual time=0.396..0.397 rows=1 loops=1)
+               Buffers: shared hit=633
+               ->  Custom Scan (ColumnarScan) on _hyper_208_5942_chunk  (cost=1.24..53.72 rows=3511 width=16) (actual time=0.000..0.001 rows=3542 loops=1)
+                     ->  Index Scan using _hyper_208_5942_chunk_compres_a1__ts_meta_v2_first_time__ts_idx on _hyper_208_5942_chunk_compressed  (cost=0.14..18.61 rows=49 width=136) (actual time=0.018..0.031 rows=50 loops=1)
+                           Index Cond: (a1 < '-50'::integer)
+                           Buffers: shared hit=8
+         ->  Custom Scan (VectorAgg)  (cost=88.80..88.81 rows=1 width=32) (actual time=0.327..0.328 rows=1 loops=1)
+               Buffers: shared hit=634
+               ->  Custom Scan (ColumnarScan) on _hyper_208_5943_chunk  (cost=1.24..53.70 rows=3509 width=16) (actual time=0.000..0.000 rows=3596 loops=1)
+                     ->  Index Scan using _hyper_208_5943_chunk_compres_a1__ts_meta_v2_first_time__ts_idx on _hyper_208_5943_chunk_compressed  (cost=0.14..18.61 rows=49 width=136) (actual time=0.008..0.022 rows=50 loops=1)
+                           Index Cond: (a1 < '-50'::integer)
+                           Buffers: shared hit=8
+         ->  Custom Scan (VectorAgg)  (cost=88.86..88.87 rows=1 width=32) (actual time=0.315..0.316 rows=1 loops=1)
+               Buffers: shared hit=633
+               ->  Custom Scan (ColumnarScan) on _hyper_208_5944_chunk  (cost=1.24..53.73 rows=3512 width=16) (actual time=0.000..0.000 rows=3577 loops=1)
+                     ->  Index Scan using _hyper_208_5944_chunk_compres_a1__ts_meta_v2_first_time__ts_idx on _hyper_208_5944_chunk_compressed  (cost=0.14..18.61 rows=49 width=136) (actual time=0.011..0.023 rows=50 loops=1)
+                           Index Cond: (a1 < '-50'::integer)
+                           Buffers: shared hit=8
+         ->  Custom Scan (VectorAgg)  (cost=88.85..88.86 rows=1 width=32) (actual time=0.316..0.317 rows=1 loops=1)
+               Buffers: shared hit=633
+               ->  Custom Scan (ColumnarScan) on _hyper_208_5945_chunk  (cost=1.24..53.73 rows=3512 width=16) (actual time=0.000..0.000 rows=3537 loops=1)
+                     ->  Index Scan using _hyper_208_5945_chunk_compres_a1__ts_meta_v2_first_time__ts_idx on _hyper_208_5945_chunk_compressed  (cost=0.14..18.61 rows=49 width=136) (actual time=0.010..0.022 rows=50 loops=1)
+                           Index Cond: (a1 < '-50'::integer)
+                           Buffers: shared hit=8
+         ->  Custom Scan (VectorAgg)  (cost=88.84..88.85 rows=1 width=32) (actual time=0.393..0.393 rows=1 loops=1)
+               Buffers: shared hit=633
+               ->  Custom Scan (ColumnarScan) on _hyper_208_5946_chunk  (cost=1.24..53.72 rows=3511 width=16) (actual time=0.000..0.000 rows=3608 loops=1)
+                     ->  Index Scan using _hyper_208_5946_chunk_compres_a1__ts_meta_v2_first_time__ts_idx on _hyper_208_5946_chunk_compressed  (cost=0.14..18.61 rows=49 width=136) (actual time=0.012..0.039 rows=50 loops=1)
+                           Index Cond: (a1 < '-50'::integer)
+                           Buffers: shared hit=8
+         ->  Custom Scan (VectorAgg)  (cost=88.84..88.85 rows=1 width=32) (actual time=0.329..0.329 rows=1 loops=1)
+               Buffers: shared hit=633
+               ->  Custom Scan (ColumnarScan) on _hyper_208_5947_chunk  (cost=1.24..53.72 rows=3511 width=16) (actual time=0.000..0.000 rows=3582 loops=1)
+                     ->  Index Scan using _hyper_208_5947_chunk_compres_a1__ts_meta_v2_first_time__ts_idx on _hyper_208_5947_chunk_compressed  (cost=0.14..18.61 rows=49 width=136) (actual time=0.011..0.023 rows=50 loops=1)
+                           Index Cond: (a1 < '-50'::integer)
+                           Buffers: shared hit=8
+         ->  Custom Scan (VectorAgg)  (cost=88.87..88.88 rows=1 width=32) (actual time=0.509..0.509 rows=1 loops=1)
+               Buffers: shared hit=633
+               ->  Custom Scan (ColumnarScan) on _hyper_208_5948_chunk  (cost=1.24..53.74 rows=3513 width=16) (actual time=0.000..0.000 rows=3529 loops=1)
+                     ->  Index Scan using _hyper_208_5948_chunk_compres_a1__ts_meta_v2_first_time__ts_idx on _hyper_208_5948_chunk_compressed  (cost=0.14..18.61 rows=49 width=136) (actual time=0.008..0.022 rows=50 loops=1)
+                           Index Cond: (a1 < '-50'::integer)
+                           Buffers: shared hit=8
+         ->  Custom Scan (VectorAgg)  (cost=88.76..88.77 rows=1 width=32) (actual time=0.341..0.342 rows=1 loops=1)
+               Buffers: shared hit=635
+               ->  Custom Scan (ColumnarScan) on _hyper_208_5949_chunk  (cost=1.24..53.68 rows=3507 width=16) (actual time=0.000..0.000 rows=3547 loops=1)
+                     ->  Index Scan using _hyper_208_5949_chunk_compres_a1__ts_meta_v2_first_time__ts_idx on _hyper_208_5949_chunk_compressed  (cost=0.14..18.61 rows=49 width=136) (actual time=0.017..0.030 rows=50 loops=1)
+                           Index Cond: (a1 < '-50'::integer)
+                           Buffers: shared hit=8
+         ->  Custom Scan (VectorAgg)  (cost=88.81..88.82 rows=1 width=32) (actual time=0.323..0.323 rows=1 loops=1)
+               Buffers: shared hit=634
+               ->  Custom Scan (ColumnarScan) on _hyper_208_5950_chunk  (cost=1.24..53.71 rows=3510 width=16) (actual time=0.000..0.000 rows=3554 loops=1)
+                     ->  Index Scan using _hyper_208_5950_chunk_compres_a1__ts_meta_v2_first_time__ts_idx on _hyper_208_5950_chunk_compressed  (cost=0.14..18.61 rows=49 width=136) (actual time=0.008..0.020 rows=50 loops=1)
+                           Index Cond: (a1 < '-50'::integer)
+                           Buffers: shared hit=8
+         ->  Custom Scan (VectorAgg)  (cost=88.83..88.84 rows=1 width=32) (actual time=0.330..0.330 rows=1 loops=1)
+               Buffers: shared hit=633
+               ->  Custom Scan (ColumnarScan) on _hyper_208_5951_chunk  (cost=1.24..53.72 rows=3511 width=16) (actual time=0.000..0.000 rows=3739 loops=1)
+                     ->  Index Scan using _hyper_208_5951_chunk_compres_a1__ts_meta_v2_first_time__ts_idx on _hyper_208_5951_chunk_compressed  (cost=0.14..18.61 rows=49 width=136) (actual time=0.010..0.022 rows=50 loops=1)
+                           Index Cond: (a1 < '-50'::integer)
+                           Buffers: shared hit=8
+ Planning:
+   Buffers: shared hit=8785
+ Planning Time: 27.911 ms
+ Execution Time: 4.154 ms
+(68 rows)
+

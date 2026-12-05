@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static vs adaptive total time by phase length at 144,000 rows (line graph).
 
-Reads results/sweep/L<length>_<mode>/ and writes results/figures/fig_small_sweep.png.
+Reads results/sweep/L<length>_<mode>/ and writes report/figures/fig_small_sweep.png.
 Same style as fig_medium_sweep.png, so the two sizes compare directly.
 """
 import csv
@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 SWEEP = "results/sweep"
-FIG = "results/figures"
+FIG = "report/figures"
 os.makedirs(FIG, exist_ok=True)
 LENGTHS = [30, 100, 300, 1000]
 

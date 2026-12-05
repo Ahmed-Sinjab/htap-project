@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Static vs adaptive total time by phase length at 14,400 rows, in the style of
-fig_small_sweep.png. Reads results/sweep_tiny/ and writes results/figures/fig_tiny_sweep.png.
+fig_small_sweep.png. Reads results/sweep_tiny/ and writes report/figures/fig_tiny_sweep.png.
 """
 import csv
 import os
@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 SWEEP = "results/sweep_tiny"
-FIG = "results/figures"
+FIG = "report/figures"
 os.makedirs(FIG, exist_ok=True)
 LENGTHS = [30, 100, 300, 1000]
 

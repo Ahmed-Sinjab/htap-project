@@ -1,0 +1,86 @@
+                                                                             QUERY PLAN                                                                              
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=2759.72..2759.74 rows=1 width=8) (actual time=8.245..10.041 rows=1 loops=1)
+   Buffers: shared hit=3281
+   ->  Gather  (cost=1175.92..2759.68 rows=4 width=32) (actual time=1.704..10.032 rows=10 loops=1)
+         Workers Planned: 4
+         Workers Launched: 4
+         Buffers: shared hit=3281
+         ->  Parallel Append  (cost=175.92..1759.28 rows=1 width=32) (actual time=0.106..0.955 rows=2 loops=5)
+               Buffers: shared hit=3281
+               ->  Custom Scan (VectorAgg)  (cost=175.92..175.93 rows=1 width=32) (actual time=0.516..0.516 rows=1 loops=1)
+                     Buffers: shared hit=328
+                     ->  Custom Scan (ColumnarScan) on _hyper_207_5932_chunk  (cost=7.46..89.52 rows=8640 width=16) (actual time=0.000..0.000 rows=3542 loops=1)
+                           Vectorized Filter: (a1 < '-50'::integer)
+                           Rows Removed by Filter: 10858
+                           ->  Parallel Seq Scan on _hyper_207_5932_chunk_compressed  (cost=0.00..3.12 rows=12 width=164) (actual time=0.002..0.007 rows=20 loops=1)
+                                 Buffers: shared hit=3
+               ->  Custom Scan (VectorAgg)  (cost=175.92..175.93 rows=1 width=32) (actual time=0.472..0.473 rows=1 loops=1)
+                     Buffers: shared hit=328
+                     ->  Custom Scan (ColumnarScan) on _hyper_207_5933_chunk  (cost=7.46..89.52 rows=8640 width=16) (actual time=0.000..0.001 rows=3596 loops=1)
+                           Vectorized Filter: (a1 < '-50'::integer)
+                           Rows Removed by Filter: 10804
+                           ->  Parallel Seq Scan on _hyper_207_5933_chunk_compressed  (cost=0.00..3.12 rows=12 width=164) (actual time=0.001..0.006 rows=20 loops=1)
+                                 Buffers: shared hit=3
+               ->  Custom Scan (VectorAgg)  (cost=175.92..175.93 rows=1 width=32) (actual time=0.469..0.469 rows=1 loops=1)
+                     Buffers: shared hit=328
+                     ->  Custom Scan (ColumnarScan) on _hyper_207_5934_chunk  (cost=7.46..89.52 rows=8640 width=16) (actual time=0.000..0.001 rows=3577 loops=1)
+                           Vectorized Filter: (a1 < '-50'::integer)
+                           Rows Removed by Filter: 10823
+                           ->  Parallel Seq Scan on _hyper_207_5934_chunk_compressed  (cost=0.00..3.12 rows=12 width=164) (actual time=0.001..0.006 rows=20 loops=1)
+                                 Buffers: shared hit=3
+               ->  Custom Scan (VectorAgg)  (cost=175.92..175.93 rows=1 width=32) (actual time=0.441..0.442 rows=1 loops=1)
+                     Buffers: shared hit=328
+                     ->  Custom Scan (ColumnarScan) on _hyper_207_5935_chunk  (cost=7.46..89.52 rows=8640 width=16) (actual time=0.000..0.001 rows=3537 loops=1)
+                           Vectorized Filter: (a1 < '-50'::integer)
+                           Rows Removed by Filter: 10863
+                           ->  Parallel Seq Scan on _hyper_207_5935_chunk_compressed  (cost=0.00..3.12 rows=12 width=164) (actual time=0.001..0.006 rows=20 loops=1)
+                                 Buffers: shared hit=3
+               ->  Custom Scan (VectorAgg)  (cost=175.92..175.93 rows=1 width=32) (actual time=0.446..0.447 rows=1 loops=1)
+                     Buffers: shared hit=328
+                     ->  Custom Scan (ColumnarScan) on _hyper_207_5936_chunk  (cost=7.46..89.52 rows=8640 width=16) (actual time=0.000..0.001 rows=3608 loops=1)
+                           Vectorized Filter: (a1 < '-50'::integer)
+                           Rows Removed by Filter: 10792
+                           ->  Parallel Seq Scan on _hyper_207_5936_chunk_compressed  (cost=0.00..3.12 rows=12 width=164) (actual time=0.001..0.005 rows=20 loops=1)
+                                 Buffers: shared hit=3
+               ->  Custom Scan (VectorAgg)  (cost=175.92..175.93 rows=1 width=32) (actual time=0.439..0.440 rows=1 loops=1)
+                     Buffers: shared hit=328
+                     ->  Custom Scan (ColumnarScan) on _hyper_207_5937_chunk  (cost=7.46..89.52 rows=8640 width=16) (actual time=0.000..0.001 rows=3582 loops=1)
+                           Vectorized Filter: (a1 < '-50'::integer)
+                           Rows Removed by Filter: 10818
+                           ->  Parallel Seq Scan on _hyper_207_5937_chunk_compressed  (cost=0.00..3.12 rows=12 width=164) (actual time=0.001..0.006 rows=20 loops=1)
+                                 Buffers: shared hit=3
+               ->  Custom Scan (VectorAgg)  (cost=175.92..175.93 rows=1 width=32) (actual time=0.515..0.516 rows=1 loops=1)
+                     Buffers: shared hit=328
+                     ->  Custom Scan (ColumnarScan) on _hyper_207_5938_chunk  (cost=7.46..89.52 rows=8640 width=16) (actual time=0.000..0.000 rows=3529 loops=1)
+                           Vectorized Filter: (a1 < '-50'::integer)
+                           Rows Removed by Filter: 10871
+                           ->  Parallel Seq Scan on _hyper_207_5938_chunk_compressed  (cost=0.00..3.12 rows=12 width=164) (actual time=0.001..0.005 rows=20 loops=1)
+                                 Buffers: shared hit=3
+               ->  Custom Scan (VectorAgg)  (cost=175.92..175.93 rows=1 width=32) (actual time=0.466..0.466 rows=1 loops=1)
+                     Buffers: shared hit=329
+                     ->  Custom Scan (ColumnarScan) on _hyper_207_5939_chunk  (cost=7.46..89.52 rows=8640 width=16) (actual time=0.000..0.000 rows=3547 loops=1)
+                           Vectorized Filter: (a1 < '-50'::integer)
+                           Rows Removed by Filter: 10853
+                           ->  Parallel Seq Scan on _hyper_207_5939_chunk_compressed  (cost=0.00..3.12 rows=12 width=164) (actual time=0.001..0.008 rows=20 loops=1)
+                                 Buffers: shared hit=3
+               ->  Custom Scan (VectorAgg)  (cost=175.92..175.93 rows=1 width=32) (actual time=0.463..0.464 rows=1 loops=1)
+                     Buffers: shared hit=328
+                     ->  Custom Scan (ColumnarScan) on _hyper_207_5940_chunk  (cost=7.46..89.52 rows=8640 width=16) (actual time=0.000..0.001 rows=3554 loops=1)
+                           Vectorized Filter: (a1 < '-50'::integer)
+                           Rows Removed by Filter: 10846
+                           ->  Parallel Seq Scan on _hyper_207_5940_chunk_compressed  (cost=0.00..3.12 rows=12 width=164) (actual time=0.001..0.010 rows=20 loops=1)
+                                 Buffers: shared hit=3
+               ->  Custom Scan (VectorAgg)  (cost=175.92..175.93 rows=1 width=32) (actual time=0.530..0.531 rows=1 loops=1)
+                     Buffers: shared hit=328
+                     ->  Custom Scan (ColumnarScan) on _hyper_207_5941_chunk  (cost=7.46..89.52 rows=8640 width=16) (actual time=0.000..0.001 rows=3739 loops=1)
+                           Vectorized Filter: (a1 < '-50'::integer)
+                           Rows Removed by Filter: 10661
+                           ->  Parallel Seq Scan on _hyper_207_5941_chunk_compressed  (cost=0.00..3.12 rows=12 width=164) (actual time=0.002..0.009 rows=20 loops=1)
+                                 Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=6881
+ Planning Time: 26.481 ms
+ Execution Time: 10.661 ms
+(82 rows)
+

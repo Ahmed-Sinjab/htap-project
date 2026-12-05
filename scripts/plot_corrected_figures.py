@@ -2,9 +2,9 @@
 """Regenerate the figures that depend on the corrected results.
 
 Writes:
-  results/figures/fig_grouping_by_size.png  grouping result at 144k and 1.44M rows
-  results/figures/fig_switch_cost.png       switching cost at both sizes
-  results/figures/fig_medium_sweep.png      static vs adaptive total time, 1.44M rows
+  report/figures/fig_grouping_by_size.png  grouping result at 144k and 1.44M rows
+  report/figures/fig_switch_cost.png       switching cost at both sizes
+  report/figures/fig_medium_sweep.png      static vs adaptive total time, 1.44M rows
 """
 import csv
 import glob
@@ -15,7 +15,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-FIG = "results/figures"
+FIG = "report/figures"
 os.makedirs(FIG, exist_ok=True)
 SEGS = ["A", "B", "C"]
 FILTER = {"A": "a1", "B": "a20", "C": "a40"}

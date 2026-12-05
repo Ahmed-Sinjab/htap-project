@@ -53,11 +53,17 @@ and let it settle for 10 minutes after a restart.
    ./scripts/window_sweep.sh
    ```
 
-5. Medium-table configuration checks:
+5. Medium-table grouping session (id, a1, id), with a query plan for each grouping:
    ```bash
-   DATA_SQL=sql/generate_data_medium.sql ./scripts/run_config.sh id 3 && mv results/day3_id results/medium_config_id
-   DATA_SQL=sql/generate_data_medium.sql ./scripts/run_config.sh a1 3 && mv results/day3_a1 results/medium_config_a1
+   mkdir -p results/medium_bracket
+   export DATA_SQL=sql/generate_data_medium.sql
+   ./scripts/run_config.sh id 3 && mv results/day3_id results/medium_bracket/id_start
+   ./scripts/run_config.sh a1 3 && mv results/day3_a1 results/medium_bracket/a1
+   ./scripts/run_config.sh id 3 && mv results/day3_id results/medium_bracket/id_end
+   unset DATA_SQL
    ```
+   The reported run is in `results/medium_bracket_20261205` (run on 4 December 2026).
+   Plans were taken with `EXPLAIN (ANALYZE, BUFFERS)` on the Scan A query.
 
 6. Medium-table phase-length session (about 45 minutes):
    ```bash
@@ -65,7 +71,12 @@ and let it settle for 10 minutes after a restart.
    python3 scripts/analyse_medium.py "$(ls -td results/medium_session_*/ | head -n 1)"
    ```
 
-7. Regenerate every figure from the results:
+7. 14,400-row phase-length sweep:
+   ```bash
+   ./scripts/run_tiny_sweep.sh
+   ```
+
+8. Regenerate every figure from the results (written to `report/figures/`):
    ```bash
    MED_SESSION=results/medium_session_20261203_2057/ ./scripts/regenerate_figures.sh
    ```
@@ -87,13 +98,26 @@ and let it settle for 10 minutes after a restart.
 | `scripts/plot_small_sweep.py` | Small phase-length line graph |
 | `scripts/plot_smallest_phase.py` | 30-query switching-cost figure |
 | `scripts/plot_corrected_figures.py` | Grouping-by-size, switching-cost and medium-sweep figures |
+| `scripts/run_tiny_sweep.sh` | Phase-length sweep at 14,400 rows |
+| `scripts/plot_tiny_sweep.py` | 14,400-row sweep figure |
+| `scripts/plot_switch_cost_three.py` | Switching cost at three sizes |
+| `scripts/plot_grouping_bracket.py` | Grouping by size figure used in the report |
 | `scripts/regenerate_figures.sh` | Rebuilds all figures from the results |
 | `scripts/plot_histogram.py` | Summary statistics and histograms for a timing run |
+
+## Layout
+
+- `sql/`: data generation and queries
+- `scripts/`: runners, analysis and plotting
+- `results/`: measured data (each run folder also holds its timing histogram)
+- `report/`: method notes and, in `report/figures/`, the report figures
+- `logs/`: decision log
+- `archive/`: superseded work, not used for any reported result
 
 ## Results and figures
 
 Each figure and table in the report maps to a results folder and a script. Full
-mapping is in the report, section 11.3. Superseded scripts and pilot runs are in
+mapping is in the report, Appendix C. Superseded scripts and pilot runs are in
 `archive/`; they are kept for the record and are not used for any reported result.
 
 ## Notes
@@ -101,4 +125,4 @@ mapping is in the report, section 11.3. Superseded scripts and pilot runs are in
 - Timings depend on hardware. Expect the ratios to reproduce, not the exact milliseconds.
 - Each comparison must come from one session. Do not combine results from different sessions.
 - `results/medium_session_20261203_2057/control_*` were produced by an earlier runner that
-  built the small table. Cite the medium reference `results/medium_config_id` instead.
+  built the small table. Cite the medium reference `results/medium_bracket_20261205` instead.
