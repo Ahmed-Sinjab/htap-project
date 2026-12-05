@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Switching cost at three table sizes, stacked into rewrite and maintenance.
 
-Writes results/figures/fig_switch_cost.png (replaces the two-size version).
+Writes report/figures/fig_switch_cost.png (replaces the two-size version).
 14,400 rows: all 36 switches from the sweep_tiny adaptive runs.
 144,000 rows: the final small session's adaptive run.
 1.44 million rows: the medium session's L3000 adaptive run.
@@ -15,7 +15,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-FIG = "results/figures"
+FIG = "report/figures"
 os.makedirs(FIG, exist_ok=True)
 
 

@@ -55,16 +55,14 @@ number of chunks in our tables.
 - Each configuration regenerates its table, converts it, and runs maintenance.
 - All queries of one configuration run in one psql session, because the first query of a
   session costs about 25 ms extra.
-- Each session runs three untimed warm-up passes, then six recorded passes.
-- Each session has control runs (grouping id) at its start and end, to show drift.
-- Comparisons are made only within one session. Absolute times differ between sessions
-  by about 30% (for example, the id reference at 1.44M rows measured 55 ms in one session
-  and 73 ms in another), so only ratios are compared across sessions.
-- Same-session reference pairs at 1.44M rows are run back to back with
-  `DATA_SQL=sql/generate_data_medium.sql ./scripts/run_config.sh id 3` and the same for a1,
-  then copied to results/medium_config_id and results/medium_config_a1.
-- Phase-length sweeps use three rounds per configuration [verify for the medium session].
-- The window sweep uses 100 queries per segment.
+- Grouping checks run three untimed warm-up passes, then six recorded passes per repeat.
+  Static and adaptive runs have no warm-up passes.
+- The 144,000-row session has id control runs at its start and end.
+- The 1.44M-row grouping session ran id, a1 and id again, back to back, three repeats each
+  (4 December 2026): results/medium_bracket_20261205.
+- Comparisons are made only within one session. Absolute times drift between sessions.
+- Phase-length sweeps use three rounds per configuration.
+- The window sweep uses one round of 100 queries per segment.
 
 ## Validation
 
@@ -72,20 +70,22 @@ number of chunks in our tables.
   segment needed (0 mismatches in 180 queries).
 - The switch points (sequence numbers 10, 40 and 70) come from the one-round test in
   logs/decisions.md, dated 2026-12-01.
-- At 1,440,000 rows, the same-session pair (2026-12-04) shows grouping by a1 slower than
-  grouping by id in all three segments: 22%, 26% and 29%.
+- At 1,440,000 rows, grouping by a1 is slower than the mean of the two id runs in all three
+  segments: 18%, 22% and 23%. The two id runs differ by less than 2.5%.
+- Query plans (explain_*.txt in the same folder, one run each) show a1 reading about 1.9
+  times as many buffers as id at both sizes. At 144,000 rows the a1 query ran without
+  parallel workers and id used four. At 1.44M rows both used seven.
 
 ## Not measured
 
 - Clustering of recent queries, as in the paper's adaptive algorithm.
 - Column-level tiles. TimescaleDB groups whole rows by one attribute.
 - Mixed workloads in which queries interleave.
-- The batch-size explanation of the 1.44M-row reversal (EXPLAIN output).
+- Whether parallel execution causes the 1.44M-row reversal.
 - Background reorganisation, rewriting one chunk at a time between queries.
 
 ## Paper
 
-The paper's adaptive algorithm clusters recent queries, then builds tiles from the cluster
-centres [verify the algorithm name and wording against the uploaded paper before submitting].
-This project uses a fixed rule instead, as described above.
-
+The paper clusters sampled queries with an online k-means algorithm, derives tile groups with
+a greedy algorithm, and reorganises them incrementally in the background. This project uses a
+fixed rule and rewrites every chunk at once.

@@ -4,7 +4,7 @@
 Usage: python3 scripts/plot_timeline.py [session_folder]
 Default: the newest results/session_*/ folder.
 Reads <session>/adaptive/queries.csv, <session>/adaptive/events.csv and
-<session>/static/queries.csv. Writes results/figures/fig9_timeline.png.
+<session>/static/queries.csv. Writes report/figures/fig9_timeline.png.
 """
 import csv
 import glob
@@ -24,7 +24,7 @@ else:
     S = sessions[-1]
 S = S.rstrip("/") + "/"
 
-OUT = "results/figures"
+OUT = "report/figures"
 os.makedirs(OUT, exist_ok=True)
 
 # Colour for each grouping, and each segment's marker

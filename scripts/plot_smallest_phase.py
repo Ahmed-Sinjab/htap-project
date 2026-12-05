@@ -2,7 +2,7 @@
 """Smallest phase length (30 queries per segment) at 144,000 rows.
 
 Stacked bars: query time and switching time for static and adaptive.
-Writes results/figures/fig_smallest_phase.png.
+Writes report/figures/fig_smallest_phase.png.
 """
 import csv
 import os
@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 SWEEP = "results/sweep"
-FIG = "results/figures"
+FIG = "report/figures"
 os.makedirs(FIG, exist_ok=True)
 
 

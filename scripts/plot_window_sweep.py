@@ -3,7 +3,7 @@
 
 Analogue of paper Figure 12 (sensitivity to the adaptation parameter).
 Reads results/window_sweep/W<n>/queries.csv and events.csv.
-Writes results/window_sweep/summary.csv and results/figures/fig12_window_sensitivity.png.
+Writes results/window_sweep/summary.csv and report/figures/fig12_window_sensitivity.png.
 """
 import csv
 import glob
@@ -15,7 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 OUT = "results/window_sweep"
-FIG = "results/figures"
+FIG = "report/figures"
 os.makedirs(FIG, exist_ok=True)
 
 PHASE = 100                                   # queries per segment in the sweep

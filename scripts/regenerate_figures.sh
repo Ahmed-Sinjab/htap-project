@@ -7,5 +7,9 @@ python3 scripts/plot_window_sweep.py
 python3 scripts/analyse_sweep.py
 python3 scripts/plot_small_sweep.py
 MED_SESSION=${MED_SESSION:-results/medium_session_20261203_2057/} python3 scripts/plot_corrected_figures.py
-rm -f results/figures/fig_size_comparison.png
-ls -l results/figures
+python3 scripts/plot_smallest_phase.py
+python3 scripts/plot_tiny_sweep.py
+python3 scripts/plot_switch_cost_three.py
+python3 scripts/plot_grouping_bracket.py
+rm -f report/figures/fig_size_comparison.png
+ls -l report/figures
