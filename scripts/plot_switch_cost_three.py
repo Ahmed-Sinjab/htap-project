@@ -48,7 +48,7 @@ for i, (r, m) in enumerate(zip(rw, mt)):
     ax.text(i, r + m, f"{r + m:.2f} s" if r + m < 1 else f"{r + m:.1f} s",
             ha="center", va="bottom", fontsize=9)
 ax.set_ylabel("mean cost per switch (s)")
-ax.set_title("Switching cost follows the number of chunks")
+ax.set_title("Mean cost per switch at three table sizes")
 ax.legend(fontsize=8)
 fig.tight_layout()
 fig.savefig(f"{FIG}/fig_switch_cost.png", dpi=150)

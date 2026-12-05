@@ -52,7 +52,7 @@ if os.path.exists(ev_path):
         for r in csv.DictReader(f):
             switches.append((int(r["seq"]), r["from"], r["to"]))
 
-fig, ax = plt.subplots(figsize=(11, 4.8))
+fig, ax = plt.subplots(figsize=(8, 5.2))
 
 # 1. Shade the background by the grouping in place, one band per run of equal grouping
 start = adaptive[0]["seq"]
@@ -62,7 +62,7 @@ for i in range(1, len(adaptive) + 1):
         g = adaptive[i - 1]["grouping"]
         ax.axvspan(start - 0.5, end + 0.5, color=GROUP_COLOUR.get(g, "#eeeeee"),
                    alpha=0.6, lw=0)
-        ax.text((start + end) / 2, 0, f"grouped by {g}", ha="center", va="bottom",
+        ax.text((start + end) / 2, 0.3, g, ha="center", va="bottom",
                 fontsize=8, color="#555555")
         if i < len(adaptive):
             start = adaptive[i]["seq"]
@@ -81,15 +81,15 @@ for seg in ["A", "B", "C"]:
 # 4. Mark each switch
 for seq, frm, to in switches:
     ax.axvline(seq - 0.5, color="black", lw=0.8, ls=":", zorder=2)
-    ax.text(seq - 0.5, ax.get_ylim()[1] * 0.97, f" {frm}->{to}", fontsize=7,
-            rotation=90, va="top", ha="left")
+    pass
+
 
 ax.set_xlabel("query sequence number")
 ax.set_ylabel("time per query (ms)")
-ax.set_title("Per-query time across the workload: adaptive grouping follows each phase")
+plt.rcParams.update({})
 ax.set_xlim(adaptive[0]["seq"] - 1, adaptive[-1]["seq"] + 1)
 ax.set_ylim(0, max(q["ms"] for q in static) * 1.1)
-ax.legend(loc="upper right", fontsize=8, ncol=2)
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), fontsize=9, ncol=2, frameon=False)
 fig.tight_layout()
 
 out_path = f"{OUT}/fig9_timeline.png"
