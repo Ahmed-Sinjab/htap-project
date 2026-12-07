@@ -124,5 +124,3 @@ mapping is in the report, Appendix C. Superseded scripts and pilot runs are in
 
 - Timings depend on hardware. Expect the ratios to reproduce, not the exact milliseconds.
 - Each comparison must come from one session. Do not combine results from different sessions.
-- `results/medium_session_20261203_2057/control_*` were produced by an earlier runner that
-  built the small table. Cite the medium reference `results/medium_bracket_20261205` instead.
